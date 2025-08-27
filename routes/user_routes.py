@@ -5,8 +5,7 @@ from controllers.user_controller import *
 router = APIRouter(prefix="/users", tags=["Users"])
 
 @router.post("/register")
-async def create_user(request: Request):
-    user = await request.json()  
+async def create_user(user: UserCreate):
     return await create_user_service(user)
 
 @router.get("/login")

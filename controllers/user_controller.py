@@ -9,9 +9,10 @@ from passlib.context import CryptContext
 from jose import JWTError, jwt
 import os
 
-async def create_user_service(user:dict):
+async def create_user_service(user:UserCreate):
     """Service to create a new user."""
     print(user)
+    user = user.model_dump()
     if await db.users.find_one({"email": user["email"]}):
         raise HTTPException(status_code=400, detail="Email already registered")
     
